@@ -1681,3 +1681,8 @@ attack chain into something that actually needs investigating.**
 
 ## 2026-11-26
 - **HiBeam** — Added a pitch section to the login page (headline, short explainer, board screenshot) so first-time visitors see what the product does before they see a login form. Kept the demo button above the fold on desktop.
+
+## 2026-11-28
+- **HiBeam** — Generated widgets now get readable titles ("CPU %", "Memory used (MB)") instead of raw column names, and the Generate dialog pre-ticks the sources most likely to have history (logs and sheets first) when there are more than three.
+- **HiBeam** — Empty boards in the editor now show a "Generate a draft" prompt. Dashboard cards on the home page show a small layout map of each board, drawn from a type-and-position summary the list API now returns (no widget config leaves the server).
+- **HiBeam** — Added a two-minute "try it" walkthrough to the top of the README for judges.
