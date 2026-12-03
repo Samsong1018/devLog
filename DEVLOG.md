@@ -1723,3 +1723,6 @@ attack chain into something that actually needs investigating.**
 
 ## 2026-12-02
 - **LocalTOTP**: packaged my desktop authenticator for Windows, with a one-step installer script that sets up the dependency and moves the encrypted vault into place, plus a double-click launcher. The code ran on Windows without changes.
+
+## 2026-12-03
+- Set up a fully local coding agent on my laptop: a 27B Qwen model quantized to 4-bit, served by llama.cpp with CUDA and split between a 6 GB laptop GPU and system RAM, with native tool calling wired into OpenCode. It works end to end but runs at about 2 tokens/sec, so I benchmarked a couple of speedups (MTP speculative decoding, bigger prompt batches). Neither helped on this hardware.
