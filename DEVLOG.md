@@ -1714,3 +1714,12 @@ attack chain into something that actually needs investigating.**
 
 - **HiBeam (Kiroween)**: ran a second round of retroactive Kiro specs: KPI sparklines and reference lines, the Kiro power packaging, an audit of the monthly finance import, and a drift check that tests every claim in the project's steering files against the code. Property tests found 14 more bugs, all fixed, and 8 out-of-date steering claims.
 - **HiBeam (Kiroween)**: ran four of the project's own read-only Kiro agents in parallel as a pre-deadline review: rules compliance, a judge-style scoring pass, a security sweep of the live demo, and a cold-open frontend check. Main gaps: hardening the public demo against abuse, graceful fallbacks if the chart library fails to load, and tightening a couple of writeup claims.
+
+## 2026-12-01
+- Re-ran a security audit on AMvpn and my Vaultwarden box (read-only). The VPN hub's monitoring, integrity baseline and off-box hash chain all checked out. Main open items: the vault's Vaultwarden is five patch releases behind with security fixes, the vault box has a pending reboot with security updates queued, and the VPN mesh still allows every peer to reach every other peer.
+- **HiBeam (Kiroween)**: refreshed the README screenshots from the live demo so they show the current boards and editor (budget line over actual bars, gauge and uptime-strip components, the Generate button).
+- **HiBeam (Kiroween)**: did a final pre-submission check: the full test suite on a fresh clone, the hackathon's repo requirements, every documentation link, the live demo flows end to end, and the numbers in the writeup against the code.
+- Updated my portfolio site: my from-scratch 805M-parameter GPT is now the first featured project, with a validation-loss chart as its image, and HiBeam replaced Floret in the featured list, crediting my hackathon teammates Alex and Aesop.
+
+## 2026-12-02
+- **LocalTOTP**: packaged my desktop authenticator for Windows, with a one-step installer script that sets up the dependency and moves the encrypted vault into place, plus a double-click launcher. The code ran on Windows without changes.
