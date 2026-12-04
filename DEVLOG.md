@@ -1726,3 +1726,13 @@ attack chain into something that actually needs investigating.**
 
 ## 2026-12-03
 - Set up a fully local coding agent on my laptop: a 27B Qwen model quantized to 4-bit, served by llama.cpp with CUDA and split between a 6 GB laptop GPU and system RAM, with native tool calling wired into OpenCode. It works end to end but runs at about 2 tokens/sec, so I benchmarked a couple of speedups (MTP speculative decoding, bigger prompt batches). Neither helped on this hardware.
+- Started my first open source contribution, to Nextcloud Talk: a fix for custom conversation tags that couldn't be deleted after they were removed from their last conversation. Now they get cleaned up automatically, and the sidebar refreshes its tag list. Added frontend unit tests and an integration scenario. Not submitted yet.
+- Worked on a fix for Storybook: the React code snippet printer didn't treat `$`-prefixed props (styled-components transient props) as valid JSX attributes, so they showed up as an object spread in the Code panel. Wrote failing tests first, then fixed the name check. Not submitted yet.
+- Opened my first open source PR, to Storybook: https://github.com/storybookjs/storybook/pull/38024 . It fixes React code snippets printing `$`-prefixed props as an object spread instead of JSX attributes.
+- Started a second open source fix, for unslop-anything (a linter that flags AI-looking UI code): its default-font rule missed Inter when it's set in a Tailwind v3 config's `fontFamily` object. Taught the rule to read the first family of each key, ignoring nested settings objects, and added tests for pairings and near misses. Not submitted yet.
+- Built Carnet d'écoute, a French listening trainer for my own A2–B1 practice: dictation with word-level red-pen corrections, a casual-spoken-French drill (chais pas → je ne sais pas), and two-voice dialogues with comprehension questions. Audio is synthesised offline with Piper TTS; review scheduling is a simple Leitner system.
+
+## 2026-12-04
+- Fixed a scheduling bug in my French listening trainer where short review timers kept looping the first four phrases; new phrases now alternate with reviews and recent ones don't repeat.
+- LocalTOTP: moved my local authenticator app over to my Windows install for both user accounts, carrying the encrypted vault across without it touching the network.
+- **Open source:** Picked up wg-easy (self-hosted WireGuard admin UI) as a new OSS project. Wrote a fix so its SQLite database, which holds the WireGuard private keys, gets created owner-only (0600) like the config file, with tests. Verified SQLite's WAL/SHM sidecar files inherit the same mode.
