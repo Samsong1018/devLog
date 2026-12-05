@@ -1736,3 +1736,6 @@ attack chain into something that actually needs investigating.**
 - Fixed a scheduling bug in my French listening trainer where short review timers kept looping the first four phrases; new phrases now alternate with reviews and recent ones don't repeat.
 - LocalTOTP: moved my local authenticator app over to my Windows install for both user accounts, carrying the encrypted vault across without it touching the network.
 - **Open source:** Picked up wg-easy (self-hosted WireGuard admin UI) as a new OSS project. Wrote a fix so its SQLite database, which holds the WireGuard private keys, gets created owner-only (0600) like the config file, with tests. Verified SQLite's WAL/SHM sidecar files inherit the same mode.
+
+## 2026-12-05
+- **Open source:** Back to Storybook for a second fix. With the React component manifest, story code snippets only used the `@import` JSDoc tag of the documented component, so any other component a story rendered got an import from the package root that doesn't compile. Now every rendered component's tag is read. I also fixed a core bug that turned a namespace member's override into `import { Check as Icons }`. Tests first, not submitted yet.
