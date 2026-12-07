@@ -1739,3 +1739,7 @@ attack chain into something that actually needs investigating.**
 
 ## 2026-12-05
 - **Open source:** Back to Storybook for a second fix. With the React component manifest, story code snippets only used the `@import` JSDoc tag of the documented component, so any other component a story rendered got an import from the package root that doesn't compile. Now every rendered component's tag is read. I also fixed a core bug that turned a namespace member's override into `import { Check as Icons }`. Tests first, checked in a sandbox, and opened it as my second Storybook PR: https://github.com/storybookjs/storybook/pull/38060
+
+## 2026-12-06
+- Somab: split my voice assistant's code out of a raw device backup into its own clean dev repo, with an env template, dependency list and a gitignore that keeps credentials, voice/face data and runtime state out of version control.
+- Somab: got it running on my dev laptop. Moved every hardcoded device path into one config module with a data dir override, added setup/run scripts, a windowed face mode and a stock wake word fallback. Found and fixed two bugs along the way: importing the face module opened a second blank fullscreen window, and the boot animation swallowed quit events so the face couldn't be stopped while booting. Also stopped an API key from being written to the log.
