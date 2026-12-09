@@ -1765,3 +1765,16 @@ attack chain into something that actually needs investigating.**
 - Built a sandbox for my local abliterated Qwen agent: it runs as its own locked-down user with no credentials, a firewall that only lets it reach the local model and Tor, and a launcher that refuses to start if a direct connection gets through.
 - Moved my Open WebUI setup into the same sandbox and gave it a self-hosted SearXNG instance whose engine queries all route over Tor, so the model's web searches aren't tied to me.
 - Threw together a one-page review sheet for my Calc + Trig final: limits, derivatives and their applications, curve sketching, the unit circle, identities, and oblique triangles.
+
+## 2026-12-08
+- Wrote a small GNOME Shell extension that shows a coffee-cup badge in the top bar while my keep-awake/lid-close inhibitor is active, and turns it off on click.
+- Built a small browser-based French pronunciation coach: type a phrase and hear it at normal or slow speed, word by word, or on a shadowing loop with pauses to repeat, plus a phrasebook of tricky sounds (nasals, u vs ou, liaisons) with IPA and an optional speech-recognition check.
+- Started a local French audiobook generator: feed it French text written at my level and it renders chapter MP3s, an m4b with chapter markers, and sentence-timed subtitles for reading along, using XTTS-v2 on my GPU with a slowed-down learner speed.
+- Wrote the design script for chapter two of my philosophy-class game, built on Ahmed, Yancy and Jeong on race and perception: the default dialogue choice is pre-selected as a habit mechanic, and the ending reveals that the art style itself was doing the racializing.
+- Built chapter two of my philosophy-class Godot game: six new scenes, a shader that changes how each character is drawn, a dialogue system where the habitual choice is pre-selected under your cursor, and a headless test runner that plays the whole chapter with different choice strategies.
+- Philosophy game (ch. 2): fixed the ending card. The player sprite was layered above the black end screen and covered the closing quote; the stage now clears before the card fades in.
+- Philosophy game: full debug pass across both chapters. Fixed an overflowing summary panel in the ch. 2 ending and chapter-one tags covering NPC faces in ch. 2 (they now stack above the player's head).
+- Philosophy game: restored Godot 4.7.2 export templates (checksum-verified), set up a single-file Windows export, and put together the final turn-in folder.
+
+## 2026-12-09
+- French audiobook pipeline: added an English audio track and English subtitles to every episode. Both languages share one timeline (each sentence slot is as long as the longer reading), so either subtitle track stays in sync with either audio track. I wrote the translation sentence by sentence to match the French.
