@@ -1778,3 +1778,4 @@ attack chain into something that actually needs investigating.**
 
 ## 2026-12-09
 - French audiobook pipeline: added an English audio track and English subtitles to every episode. Both languages share one timeline (each sentence slot is as long as the longer reading), so either subtitle track stays in sync with either audio track. I wrote the translation sentence by sentence to match the French.
+- French audiobook pipeline: English translation is now automatic. update.sh hands any new French sentences to Claude through its CLI (no tools, strict JSON output), checks it got exactly one line back per sentence, and never touches lines that are already translated or hand-edited.
