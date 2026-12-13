@@ -1779,3 +1779,7 @@ attack chain into something that actually needs investigating.**
 ## 2026-12-09
 - French audiobook pipeline: added an English audio track and English subtitles to every episode. Both languages share one timeline (each sentence slot is as long as the longer reading), so either subtitle track stays in sync with either audio track. I wrote the translation sentence by sentence to match the French.
 - French audiobook pipeline: English translation is now automatic. update.sh hands any new French sentences to Claude through its CLI (no tools, strict JSON output), checks it got exactly one line back per sentence, and never touches lines that are already translated or hand-edited.
+
+## 2026-12-12
+- AMvpn: cleaned up the rootkit scanner alerts on my self-hosted VPN box. Package updates kept showing up as suspicious file changes, so the weekly check now compares each changed file with the checksum its package ships and only alerts on the ones that don't match. Confirmed the existing warnings were false alarms against fresh packages from Ubuntu's archive.
+- AMvpn: removed a needless sudo call from the peer monitor. It was running every 30 seconds and made up about 85% of the log.
