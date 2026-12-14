@@ -1783,3 +1783,6 @@ attack chain into something that actually needs investigating.**
 ## 2026-12-12
 - AMvpn: cleaned up the rootkit scanner alerts on my self-hosted VPN box. Package updates kept showing up as suspicious file changes, so the weekly check now compares each changed file with the checksum its package ships and only alerts on the ones that don't match. Confirmed the existing warnings were false alarms against fresh packages from Ubuntu's archive.
 - AMvpn: removed a needless sudo call from the peer monitor. It was running every 30 seconds and made up about 85% of the log.
+
+## 2026-12-13
+- Bumper the Band: redesigned my band's website as one page, and it's live at bumpertheband.com. Song previews play in the tracklist with a progress line that draws itself like the marker scribbles on our single cover. Photos are resized for the web now, and the contact form tells you when a message fails to send.
