@@ -1786,3 +1786,12 @@ attack chain into something that actually needs investigating.**
 
 ## 2026-12-13
 - Bumper the Band: redesigned my band's website as one page, and it's live at bumpertheband.com. Song previews play in the tracklist with a progress line that draws itself like the marker scribbles on our single cover. Photos are resized for the web now, and the contact form tells you when a message fails to send.
+
+## 2026-12-15
+- Bumper the Band: moved the domain's DNS to Cloudflare. That fixed the certificate error on the www address.
+- WTFlag: added `wtflag water`, which estimates the water footprint of my Claude Code usage from transcript token counts (current session plus all-time total), with configurable energy/water factors and tests.
+- WTFlag: hardened the secret scanner. Pushes with no upstream branch no longer skip the scan silently, it catches unquoted .env-style keys and a few new token types, and it has integration tests against real git repos.
+- **wtflag**: `wtflag water` now keeps a saved per-response ledger, so the all-time water total survives Claude Code pruning old session transcripts. It dedupes by message ID, so forked or resumed sessions still count once.
+- **wtflag**: wired the water ledger into a Claude Code SessionEnd hook so every session gets recorded automatically.
+- Re-audited my homelab and web server security posture (read-only). Hub firewall and SSH hardening hold up; still carrying a backlog of sudo scope, mesh segmentation and app-privilege fixes.
+- Hardened my VPN hub and web server: segmented the WireGuard mesh so lab and game boxes can't reach the rest of the network, moved three Node apps off root onto a dedicated service user, cleared all npm advisories, and scoped the dashboard's sudo down to the exact commands it runs.
