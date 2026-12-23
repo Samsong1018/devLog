@@ -1809,3 +1809,10 @@ attack chain into something that actually needs investigating.**
 ## 2026-12-18
 - chess-trainer: built a terminal chess trainer on top of Stockfish and python-chess. It plays me at a set Elo, grades every move by win-percentage drop and explains the bad ones (hung piece, missed tactic, allowed mate), drills my opening repertoire with Leitner-box spaced repetition, and pulls my Lichess / Chess.com games to show which openings and game phases cost me points. 45 tests, 91% coverage, using a fake engine so the suite runs without Stockfish.
 - chess-trainer: added a local web UI on top of the same Python core, served by a standard-library HTTP server bound to localhost. Hand-built board with click and drag moves, promotion picker and arrows; a review screen with a win-chance graph and a graded scoresheet; the openings drill; and a weaknesses report from imported games. Also made the engine actually play weak below Stockfish's 1320 Elo floor by sometimes choosing its 2nd-5th best move. 58 tests.
+
+## 2026-12-22
+- AMvpn: fixed alert spam from the NAS battery watchdog during a power outage. Its dedup state files had the wrong owner, so the job could never record that it had already alerted. Fixed ownership; it now alerts once and once more on recovery.
+- Wrote a small bash wifi test tool: signal strength, router latency/loss, speed tests, stress mode. Local checks still run and log when the internet is down.
+- Wifi test tool v2: plain-English verdicts on every result, % of plan, time-of-day reports, a hand-over summary, wired and device-limit detection, and a full rewritten guide.
+- Wifi test tool: added all-day logging mode and a readable per-day log of everything the tool prints, plus VPN detection so tunnelled results get flagged.
+- Set up a local French tutor LLM: Mistral Nemo 12B running in Ollama with a custom system prompt that answers in simple French and then corrects my grammar with short English explanations. Runs fully offline on a 6GB laptop GPU.
